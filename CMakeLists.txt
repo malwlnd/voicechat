@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.16)
+project(voicechat C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+FetchContent_Declare(opus GIT_REPOSITORY https://github.com/xiph/opus GIT_TAG v1.5.2)
+FetchContent_MakeAvailable(opus)
+FetchContent_Declare(miniaudio GIT_REPOSITORY https://github.com/mackron/miniaudio GIT_TAG 0.11.22)
+FetchContent_GetProperties(miniaudio)
+if(NOT miniaudio_POPULATED)
+    FetchContent_Populate(miniaudio)   # нужен только заголовок
+endif()
+
+add_executable(voicechat main.cpp)
+target_include_directories(voicechat PRIVATE ${miniaudio_SOURCE_DIR})
+target_link_libraries(voicechat PRIVATE opus ws2_32 iphlpapi)
+if(MSVC)
+    target_compile_options(voicechat PRIVATE /utf-8)
+endif()
+if(MINGW)
+    target_link_options(voicechat PRIVATE -municode -static)
+endif()
