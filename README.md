@@ -50,4 +50,4 @@ cmake --build build --config Release
 
 Лицензии сторонних библиотек: [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
-Код был написан в некоторых частях Claude.
+Код и README был написан в некоторых частях Claude.
